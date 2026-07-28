@@ -25,3 +25,29 @@ python -m unittest discover -s tests -v
 ```
 
 项目只使用 Python 标准库，不需要额外安装依赖。
+
+---
+
+## 仓库结构
+
+- `.github/`
+- `.gitignore`
+- `PassRandom-Gui.py`
+- `PassRandom.py`
+- `README.md`
+- `password_generator.py`
+- `tests/`
+
+<!-- repo-readme-standard:v1 -->
+## 仓库维护信息
+
+- 项目类型：产品/工具
+- 当前状态：本轮已整理（2026-07-28）
+- 可见性：public
+- 维护节奏：每月只选 1-2 个小更新
+- 相关仓库：无已确认的重复仓库关系；如需合并请先核对功能边界。
+- 维护边界：普通文档和代码更新可直接提交；归档、删除、历史重写或强制推送需单独确认。
+
+## 许可
+
+当前仓库未检测到根目录 `LICENSE`；使用或再分发前请先确认来源与许可边界。
