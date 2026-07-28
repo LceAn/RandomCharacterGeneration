@@ -1,70 +1,70 @@
-# -*-  coding : utf-8 -*-
-# @Time : 2023/2/15 18:48
-# @Autor : LceAn
-# @File : PassRandom-Gui.py
-# @Software : PyCharm
+from __future__ import annotations
 
-# 封装成一个图形化程序
 import tkinter as tk
-import random
-import string
+from tkinter import messagebox
+
+from password_generator import generate_password
 
 
-class App:
-    def __init__(self, master):
-        self.master = master
-        self.master.title("强密码生成器")
-        self.master.resizable(False, False)
+class PasswordGeneratorApp:
+    def __init__(self, root: tk.Tk) -> None:
+        self.root = root
+        root.title("强密码生成器")
+        root.resizable(False, False)
 
-        # 设置默认值
-        self.length = tk.StringVar(value="12")
+        self.length = tk.StringVar(value="16")
         self.include_uppercase = tk.BooleanVar(value=True)
-        self.include_special_chars = tk.BooleanVar(value=True)
+        self.include_symbols = tk.BooleanVar(value=True)
         self.include_digits = tk.BooleanVar(value=True)
-        self.random_string = tk.StringVar(value="")
+        self.password = tk.StringVar()
 
-        # 设置界面
-        tk.Label(self.master, text="强密码生成器", font=("Arial", 16, "bold")).grid(row=0, column=0, columnspan=2,
-                                                                                        pady=(20, 10))
-        tk.Label(self.master, text="长度：").grid(row=1, column=0, sticky="w", padx=10, pady=5)
-        tk.Entry(self.master, textvariable=self.length, width=10).grid(row=1, column=1, sticky="w", padx=10, pady=5)
-        tk.Checkbutton(self.master, text="包含大小写字母", variable=self.include_uppercase).grid(row=2, column=0,
-                                                                                                 columnspan=2, padx=10,
-                                                                                                 pady=5, sticky="w")
-        tk.Checkbutton(self.master, text="包含特殊字符", variable=self.include_special_chars).grid(row=3, column=0,
-                                                                                                   columnspan=2,
-                                                                                                   padx=10, pady=5,
-                                                                                                   sticky="w")
-        tk.Checkbutton(self.master, text="包含数字", variable=self.include_digits).grid(row=4, column=0, columnspan=2,
-                                                                                        padx=10, pady=5, sticky="w")
-        tk.Button(self.master, text="生成随机强密码", command=self.generate_random_string).grid(row=5, column=0,
-                                                                                                columnspan=2, pady=20)
-        tk.Label(self.master, text="随机强密码为：").grid(row=6, column=0, sticky="w", padx=10)
-        tk.Entry(self.master, textvariable=self.random_string, width=30, state="readonly").grid(row=6, column=1,
-                                                                                                sticky="w")
+        tk.Label(root, text="强密码生成器", font=("Arial", 16, "bold")).grid(
+            row=0, column=0, columnspan=2, pady=(20, 10)
+        )
+        tk.Label(root, text="长度：").grid(row=1, column=0, sticky="w", padx=10, pady=5)
+        tk.Entry(root, textvariable=self.length, width=10).grid(row=1, column=1, sticky="w", padx=10, pady=5)
+        tk.Checkbutton(root, text="包含大写字母", variable=self.include_uppercase).grid(
+            row=2, column=0, columnspan=2, padx=10, pady=5, sticky="w"
+        )
+        tk.Checkbutton(root, text="包含特殊字符", variable=self.include_symbols).grid(
+            row=3, column=0, columnspan=2, padx=10, pady=5, sticky="w"
+        )
+        tk.Checkbutton(root, text="包含数字", variable=self.include_digits).grid(
+            row=4, column=0, columnspan=2, padx=10, pady=5, sticky="w"
+        )
+        tk.Button(root, text="生成", command=self._generate).grid(row=5, column=0, pady=16)
+        tk.Button(root, text="复制", command=self._copy).grid(row=5, column=1, pady=16)
+        tk.Entry(root, textvariable=self.password, width=34, state="readonly").grid(
+            row=6, column=0, columnspan=2, padx=10, pady=(0, 16)
+        )
 
-    def generate_random_string(self):
+    def _generate(self) -> None:
         try:
-            length = int(self.length.get())
-        except ValueError:
-            length = 12
+            self.password.set(
+                generate_password(
+                    int(self.length.get()),
+                    include_uppercase=self.include_uppercase.get(),
+                    include_symbols=self.include_symbols.get(),
+                    include_digits=self.include_digits.get(),
+                )
+            )
+        except ValueError as exc:
+            messagebox.showerror("参数错误", str(exc))
 
-        include_uppercase = self.include_uppercase.get()
-        include_special_chars = self.include_special_chars.get()
-        include_digits = self.include_digits.get()
+    def _copy(self) -> None:
+        if not self.password.get():
+            self._generate()
+        if self.password.get():
+            self.root.clipboard_clear()
+            self.root.clipboard_append(self.password.get())
+            self.root.update()
 
-        letters = string.ascii_lowercase
-        if include_uppercase:
-            letters += string.ascii_uppercase
-        if include_special_chars:
-            letters += string.punctuation
-        if include_digits:
-            letters += string.digits
 
-        self.random_string.set(''.join(random.choices(letters, k=length)))
+def main() -> None:
+    root = tk.Tk()
+    PasswordGeneratorApp(root)
+    root.mainloop()
 
 
 if __name__ == "__main__":
-    root = tk.Tk()
-    app = App(root)
-    root.mainloop()
+    main()

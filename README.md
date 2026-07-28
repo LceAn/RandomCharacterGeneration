@@ -1,20 +1,27 @@
 # RandomCharacterGeneration
-基于Python编写的随机字符串生成，可以自定义字符位数、特殊字符、大小写。编写本意是用于生成强密码
 
+使用 Python 标准库生成强密码，提供命令行和 Tkinter 图形界面两个入口。
 
-提供了两个版本
+生成器使用 `secrets.SystemRandom`，适合生成密码和其他需要密码学安全随机数的字符串。启用的字符类别都会至少出现一次。
 
-1、命令行版
+## 命令行
 
-2、GUI窗口版
+```bash
+python PassRandom.py
+python PassRandom.py --length 24 --count 5
+python PassRandom.py --no-symbols
+```
 
-~~后续会更新HTML、PHP版本~~
+## 图形界面
 
-# 示例
-命令行版
+```bash
+python PassRandom-Gui.py
+```
 
-<img width="549" alt="image" src="https://github.com/LceAn/RandomCharacterGeneration/assets/63484787/98290ca5-b682-4394-89ed-027735074861">
+## 测试
 
-GUI版
+```bash
+python -m unittest discover -s tests -v
+```
 
-<img width="401" alt="image" src="https://github.com/LceAn/RandomCharacterGeneration/assets/63484787/4f5121fa-0f18-41ce-b6d7-16772e409ce5">
+项目只使用 Python 标准库，不需要额外安装依赖。

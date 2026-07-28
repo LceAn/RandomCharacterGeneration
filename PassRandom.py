@@ -1,48 +1,37 @@
-# -*-  coding : utf-8 -*-
-# @Time : 2023/2/15 18:30
-# @Autor : LceAn
-# @File : PassRandom.py
-# @Software : PyCharm
-import random
-import string
-import time
+from __future__ import annotations
+
+import argparse
+
+from password_generator import generate_password
 
 
-# 定义一个颜色打印函数
-def color_print(msg, color):
-    print(f"\033[{color}m{msg}\033[0m")
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Generate cryptographically secure passwords.")
+    parser.add_argument("-l", "--length", type=int, default=16, help="password length (default: 16)")
+    parser.add_argument("-n", "--count", type=int, default=1, help="number of passwords (default: 1)")
+    parser.add_argument("--no-uppercase", action="store_true", help="exclude uppercase letters")
+    parser.add_argument("--no-digits", action="store_true", help="exclude digits")
+    parser.add_argument("--no-symbols", action="store_true", help="exclude punctuation")
+    return parser
 
 
-# 输出彩色字符图案
-color_print(r"""
- ____               ____                 _                 
-|  _ \ __ _ ___ ___|  _ \ __ _ _ __   __| | ___  _ __ ___  
-| |_) / _` / __/ __| |_) / _` | '_ \ / _` |/ _ \| '_ ` _ \ 
-|  __/ (_| \__ \__ \  _ < (_| | | | | (_| | (_) | | | | | |
-|_|   \__,_|___/___/_| \_\__,_|_| |_|\__,_|\___/|_| |_| |_|
-                                   Random String Generator by LceAn
-""", "1;36")
+def main() -> None:
+    args = build_parser().parse_args()
+    if args.count < 1:
+        raise SystemExit("--count must be at least 1")
+    try:
+        for _ in range(args.count):
+            print(
+                generate_password(
+                    args.length,
+                    include_uppercase=not args.no_uppercase,
+                    include_digits=not args.no_digits,
+                    include_symbols=not args.no_symbols,
+                )
+            )
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
-def generate_random_string(length=12, include_uppercase=True, include_special_chars=True, include_digits=True):
-    letters = string.ascii_lowercase
-    if include_uppercase:
-        letters += string.ascii_uppercase
-    if include_special_chars:
-        letters += string.punctuation
-    if include_digits:
-        letters += string.digits
-
-    return ''.join(random.choices(letters, k=length))
-
-
-length = input("请输入随机字符串长度（默认为12）：")
-length = int(length) if length else 12
-
-include_uppercase = input("是否包含大小写字母？（默认为Y，输入N不包含）").lower() != "n"
-include_special_chars = input("是否包含特殊字符？（默认为Y，输入N不包含）").lower() != "n"
-include_digits = input("是否包含数字？（默认为Y，输入N不包含）").lower() != "n"
-
-random_string = generate_random_string(length, include_uppercase, include_special_chars, include_digits)
-
-print("随机字符串为：", random_string)
+if __name__ == "__main__":
+    main()
