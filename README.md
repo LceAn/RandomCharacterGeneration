@@ -32,6 +32,8 @@ python -m unittest discover -s tests -v
 
 - `.github/`
 - `.gitignore`
+- `CHANGELOG.md`
+- `ROADMAP.md`
 - `PassRandom-Gui.py`
 - `PassRandom.py`
 - `README.md`
