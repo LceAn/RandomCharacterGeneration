@@ -1,62 +1,102 @@
 # RandomCharacterGeneration
 
-使用 Python 标准库生成强密码，提供命令行和 Tkinter 图形界面两个入口。
+> Cryptographically secure random passwords from the command line, a Tkinter window, or a Python import.
 
-生成器使用 `secrets.SystemRandom`，适合生成密码和其他需要密码学安全随机数的字符串。启用的字符类别都会至少出现一次。
+[![CI](https://github.com/LceAn/RandomCharacterGeneration/actions/workflows/test.yml/badge.svg)](https://github.com/LceAn/RandomCharacterGeneration/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3](https://img.shields.io/badge/python-3-3776ab.svg)
 
-## 命令行
+English · [简体中文](README.zh-CN.md)
+
+A small password and random-string generator written in pure Python. The core is a single function backed by `secrets.SystemRandom`, and two thin entry points wrap it: a command-line script for batch generation and a Tkinter GUI for interactive use.
+
+## Features
+
+- Uses `secrets.SystemRandom` (the operating system's cryptographically secure random source), not `random`.
+- Guarantees that every enabled character group appears at least once in the result, then shuffles the characters.
+- Lowercase ASCII letters are always included; uppercase letters, digits and punctuation (`string.punctuation`) can each be turned off.
+- Command-line options for length, number of passwords and excluded character groups.
+- Tkinter GUI with a length field, three character-group checkboxes, and Generate / Copy buttons. The interface labels are currently in Chinese.
+- Importable `generate_password()` function with keyword-only switches; also supports lowercase-only strings by disabling every other group.
+- Zero third-party dependencies: only the Python 3 standard library and `tkinter` for the GUI.
+
+## Quick Start
+
+Requires Python 3 (CI runs Python 3.12). There is nothing to install or configure.
+
+```bash
+git clone https://github.com/LceAn/RandomCharacterGeneration.git
+cd RandomCharacterGeneration
+python PassRandom.py
+```
+
+For the GUI, `tkinter` must be available in your Python installation (it ships with official Windows and macOS installers; some Linux distributions package it separately).
+
+## Usage
+
+### Command line
 
 ```bash
 python PassRandom.py
 python PassRandom.py --length 24 --count 5
 python PassRandom.py --no-symbols
+python PassRandom.py -l 20 -n 3 --no-uppercase --no-digits
 ```
 
-## 图形界面
+| Option | Default | Description |
+| --- | --- | --- |
+| `-l`, `--length` | `16` | Length of each password |
+| `-n`, `--count` | `1` | Number of passwords to print, one per line |
+| `--no-uppercase` | off | Exclude uppercase letters (`A-Z`) |
+| `--no-digits` | off | Exclude digits (`0-9`) |
+| `--no-symbols` | off | Exclude punctuation |
+
+Lowercase letters cannot be disabled. A length smaller than the number of enabled character groups is rejected; with all groups enabled the minimum is 4 (one character from each group). `--count` must be at least 1. On invalid input the script exits with a non-zero status and a short message.
+
+### GUI
 
 ```bash
 python PassRandom-Gui.py
 ```
 
-## 测试
+The window offers a length field (default 16), checkboxes for uppercase letters, symbols and digits (all checked by default), a Generate button and a Copy button. Copy writes the current password to the clipboard; if nothing has been generated yet, it generates one first. Invalid length values are shown in an error dialog. The window title and labels are in Chinese.
+
+### As a module
+
+```python
+from password_generator import generate_password
+
+generate_password(16)  # lowercase + uppercase + digits + punctuation
+generate_password(24, include_uppercase=False, include_symbols=False, include_digits=False)
+```
+
+The signature is `generate_password(length: int = 16, *, include_uppercase: bool = True, include_symbols: bool = True, include_digits: bool = True) -> str`. It raises `ValueError` when `length < 1` or when `length` is smaller than the number of enabled groups.
+
+## Project Structure
+
+```
+RandomCharacterGeneration/
+├── password_generator.py        # generate_password(): the core generator
+├── PassRandom.py                # command-line entry point
+├── PassRandom-Gui.py            # Tkinter GUI entry point
+├── tests/test_password_generator.py
+├── CHANGELOG.md
+└── ROADMAP.md
+```
+
+## Testing
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-项目只使用 Python 标准库，不需要额外安装依赖。
+The tests check password length and presence of the selected groups, the lowercase-only mode, and rejection of a too-short length. CI runs the same command on Python 3.12.
 
----
+## Documentation
 
-## 仓库结构
+- [CHANGELOG.md](CHANGELOG.md) — release history
+- [ROADMAP.md](ROADMAP.md) — planned changes
 
-- `.github/`
-- `.gitignore`
-- `CHANGELOG.md`
-- `ROADMAP.md`
-- `PassRandom-Gui.py`
-- `PassRandom.py`
-- `README.md`
-- `password_generator.py`
-- `tests/`
+## License
 
-<!-- repo-readme-standard:v1 -->
-## 仓库维护信息
-
-- 项目类型：产品/工具
-- 当前状态：本轮已整理（2026-07-28）
-- 可见性：public
-- 维护节奏：每月只选 1-2 个小更新
-- 相关仓库：无已确认的重复仓库关系；如需合并请先核对功能边界。
-- 维护边界：普通文档和代码更新可直接提交；归档、删除、历史重写或强制推送需单独确认。
-
-## 许可
-
-当前仓库未检测到根目录 `LICENSE`；使用或再分发前请先确认来源与许可边界。
-
----
-
-## 文档
-
-- [CHANGELOG.md](CHANGELOG.md) — 更新日志
-- [ROADMAP.md](ROADMAP.md) — 未来更新计划
+MIT — see [LICENSE](LICENSE).
