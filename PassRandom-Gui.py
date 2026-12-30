@@ -16,6 +16,7 @@ class PasswordGeneratorApp:
         self.include_uppercase = tk.BooleanVar(value=True)
         self.include_symbols = tk.BooleanVar(value=True)
         self.include_digits = tk.BooleanVar(value=True)
+        self.exclude_ambiguous = tk.BooleanVar(value=False)
         self.password = tk.StringVar()
 
         tk.Label(root, text="强密码生成器", font=("Arial", 16, "bold")).grid(
@@ -32,10 +33,13 @@ class PasswordGeneratorApp:
         tk.Checkbutton(root, text="包含数字", variable=self.include_digits).grid(
             row=4, column=0, columnspan=2, padx=10, pady=5, sticky="w"
         )
-        tk.Button(root, text="生成", command=self._generate).grid(row=5, column=0, pady=16)
-        tk.Button(root, text="复制", command=self._copy).grid(row=5, column=1, pady=16)
+        tk.Checkbutton(root, text="排除易混字符 0 O 1 l I", variable=self.exclude_ambiguous).grid(
+            row=5, column=0, columnspan=2, padx=10, pady=5, sticky="w"
+        )
+        tk.Button(root, text="生成", command=self._generate).grid(row=6, column=0, pady=16)
+        tk.Button(root, text="复制", command=self._copy).grid(row=6, column=1, pady=16)
         tk.Entry(root, textvariable=self.password, width=34, state="readonly").grid(
-            row=6, column=0, columnspan=2, padx=10, pady=(0, 16)
+            row=7, column=0, columnspan=2, padx=10, pady=(0, 16)
         )
 
     def _generate(self) -> None:
@@ -46,6 +50,7 @@ class PasswordGeneratorApp:
                     include_uppercase=self.include_uppercase.get(),
                     include_symbols=self.include_symbols.get(),
                     include_digits=self.include_digits.get(),
+                    exclude_ambiguous=self.exclude_ambiguous.get(),
                 )
             )
         except ValueError as exc:

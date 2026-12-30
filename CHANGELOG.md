@@ -2,6 +2,12 @@
 
 本文件记录 RandomCharacterGeneration 的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [未发布] - 2026-12-31
+
+### 新增
+
+- 命令行、图形界面和 Python 接口都可以排除 0、O、1、l、I。默认字符集保持不变，每个启用类别仍至少出现一次。
+
 ## [未发布] - 2026-08-30
 
 ### 新增

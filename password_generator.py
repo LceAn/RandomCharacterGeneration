@@ -10,6 +10,7 @@ def generate_password(
     include_uppercase: bool = True,
     include_symbols: bool = True,
     include_digits: bool = True,
+    exclude_ambiguous: bool = False,
 ) -> str:
     """Generate a cryptographically secure password with the selected groups."""
     if length < 1:
@@ -22,6 +23,9 @@ def generate_password(
         groups.append(string.digits)
     if include_symbols:
         groups.append(string.punctuation)
+    if exclude_ambiguous:
+        remove = str.maketrans("", "", "0O1lI")
+        groups = [group.translate(remove) for group in groups]
     if length < len(groups):
         raise ValueError(f"length must be at least {len(groups)} for the selected character groups")
 

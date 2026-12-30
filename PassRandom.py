@@ -12,6 +12,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-uppercase", action="store_true", help="exclude uppercase letters")
     parser.add_argument("--no-digits", action="store_true", help="exclude digits")
     parser.add_argument("--no-symbols", action="store_true", help="exclude punctuation")
+    parser.add_argument("--no-ambiguous", action="store_true", help="omit 0, O, 1, l and I")
     return parser
 
 
@@ -26,6 +27,7 @@ def main() -> None:
                     args.length,
                     include_uppercase=not args.no_uppercase,
                     include_digits=not args.no_digits,
+                    exclude_ambiguous=args.no_ambiguous,
                     include_symbols=not args.no_symbols,
                 )
             )

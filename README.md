@@ -16,7 +16,7 @@ A small password and random-string generator written in pure Python. The core is
 - Guarantees that every enabled character group appears at least once in the result, then shuffles the characters.
 - Lowercase ASCII letters are always included; uppercase letters, digits and punctuation (`string.punctuation`) can each be turned off.
 - Command-line options for length, number of passwords and excluded character groups.
-- Tkinter GUI with a length field, three character-group checkboxes, and Generate / Copy buttons. The interface labels are currently in Chinese.
+- Tkinter GUI with a length field, three character-group checkboxes, an optional filter for similar characters, and Generate / Copy buttons. The interface labels are currently in Chinese.
 - Importable `generate_password()` function with keyword-only switches; also supports lowercase-only strings by disabling every other group.
 - Zero third-party dependencies: only the Python 3 standard library and `tkinter` for the GUI.
 
@@ -50,6 +50,7 @@ python PassRandom.py -l 20 -n 3 --no-uppercase --no-digits
 | `--no-uppercase` | off | Exclude uppercase letters (`A-Z`) |
 | `--no-digits` | off | Exclude digits (`0-9`) |
 | `--no-symbols` | off | Exclude punctuation |
+| `--no-ambiguous` | off | Omit `0 O 1 l I`. The GUI checkbox and `exclude_ambiguous=True` offer the same option. |
 
 Lowercase letters cannot be disabled. A length smaller than the number of enabled character groups is rejected; with all groups enabled the minimum is 4 (one character from each group). `--count` must be at least 1. On invalid input the script exits with a non-zero status and a short message.
 
