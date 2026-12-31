@@ -8,7 +8,13 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A small password and random-string generator written in pure Python. The core is a single function backed by `secrets.SystemRandom`, and two thin entry points wrap it: a command-line script for batch generation and a Tkinter GUI for interactive use.
+A small password and random-string generator written in pure Python. The command line and Tkinter window share one local generator using Python’s `secrets` module.
+
+## Local passphrases and character policies
+
+Run `python PassRandom.py --wordlist words.txt --words 8 --separator . -n 3` or choose the second tab in the window. Supply a UTF-8 file with one printable word per line and at least 256 distinct entries. Duplicates and blank lines are ignored. Each pick is independent so words can repeat. Select 2–128 words and a single printable separator absent from the list. Nothing is uploaded. The minimum list size is a format check, not a strength rating.
+
+In character mode, `--exclude "=/+"` removes specific characters without dropping any required group. Changing a setting clears the old result in the window. Clear affects the displayed result only. Copy sends the result to the system clipboard.
 
 ## Features
 
